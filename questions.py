@@ -14,6 +14,7 @@ words = [
 word = random.choice(words)
 guessed = []
 attempts = 6
+puntaje = 6
 
 print("¡Bienvenido al Ahorcado!")
 print()
@@ -45,8 +46,9 @@ while attempts > 0:
         guessed.append(letter)
         print("¡Bien! Esa letra está en la palabra.")
     else:
-        guessed.append(letter)        # ← estos tres estaban sin sangría
+        guessed.append(letter)
         attempts -= 1
+        puntaje-= 1
         print("Esa letra no está en la palabra.")
     print()
 
