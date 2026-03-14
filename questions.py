@@ -26,49 +26,62 @@ while correcta:
         elegida = category_names[int(elegida)-1]
         break
     print("Opcion invalida ingresa un numero de la lista")
-words= categorias[elegida]
-word = random.choice(words)
-guessed = []
-attempts = 6
-puntaje = 6
 
-print("¡Bienvenido al Ahorcado!")
-print()
+words= random.sample(categorias[elegida],len(categorias[elegida]))
+word_index = 0
 
-while attempts > 0:
-    # Mostrar progreso: letras adivinadas y guiones para las que faltan
-    progress = ""
-    for letter in word:
-        if letter in guessed:
-            progress += letter + " "
-        else:
-            progress += "_ "
-    print(progress)
+while word_index < len(words):
+    word = words[word_index]
+    word_index += 1
 
-    # Verificar si el jugador ya adivinó la palabra completa
-    if "_" not in progress:
-        print("¡Ganaste!")
-        print("tu puntaje es: ", puntaje)
-        break
+    guessed = []
+    attempts = 6
+    puntaje = 6
 
-    print(f"Intentos restantes: {attempts}")
-    print(f"Letras usadas: {', '.join(guessed)}")
-    letter = input("Ingresá una letra: ")
-    if len(letter) !=1 or not letter.isalpha():
-        print("Entrada no valida")
-        continue
-    if letter in guessed :
-        print("Ya usaste esa letra.")
-    elif letter in word:
-        guessed.append(letter)
-        print("¡Bien! Esa letra está en la palabra.")
-    else:
-        guessed.append(letter)
-        attempts -= 1
-        puntaje -= 1
-        print("Esa letra no está en la palabra.")
+    print("¡Bienvenido al Ahorcado!")
     print()
 
-else:
-    print(f"¡Perdiste! La palabra era: {word}")
-    print(f"tu puntaje es: {puntaje}")
+    while attempts > 0:
+        # Mostrar progreso: letras adivinadas y guiones para las que faltan
+        progress = ""
+        for letter in word:
+            if letter in guessed:
+                progress += letter + " "
+            else:
+                progress += "_ "
+        print(progress)
+
+        # Verificar si el jugador ya adivinó la palabra completa
+        if "_" not in progress:
+            print("¡Ganaste!")
+            print("tu puntaje es: ", puntaje)
+            break
+
+        print(f"Intentos restantes: {attempts}")
+        print(f"Letras usadas: {', '.join(guessed)}")
+        letter = input("Ingresá una letra: ")
+        if len(letter) !=1 or not letter.isalpha():
+            print("Entrada no valida")
+            continue
+        if letter in guessed :
+            print("Ya usaste esa letra.")
+        elif letter in word:
+            guessed.append(letter)
+            print("¡Bien! Esa letra está en la palabra.")
+        else:
+            guessed.append(letter)
+            attempts -= 1
+            puntaje -= 1
+            print("Esa letra no está en la palabra.")
+        print()
+
+    else:
+        print(f"¡Perdiste! La palabra era: {word}")
+        print(f"tu puntaje es: {puntaje}")
+
+    if word_index < len(words):
+        again = input("¿Querés jugar otra ronda?(s/n) :").strip().lower()
+        if again != "s":
+            break
+        else:
+            print("Jugaste todas las palabras de esta categoria")
