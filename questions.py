@@ -1,16 +1,32 @@
 import random
 
-words = [
+categorias = {"Python":[
     "python",
     "programa",
     "variable",
     "funcion",
     "bucle",
+],
+"Tipos de datos":[
     "cadena",
     "entero",
     "lista",
 ]
+}
+correcta = True
 
+print("Categorias disponibles: ")
+category_names = list(categorias.keys())
+for i, name in enumerate(category_names,start=1):
+    print(f"{i}. {name}")
+
+while correcta:
+    elegida = input("Elegi la categoria: ")
+    if elegida.isdigit() and 1 <= int(elegida) <= len(categorias):
+        elegida = category_names[int(elegida)-1]
+        break
+    print("Opcion invalida ingresa un numero de la lista")
+words= categorias[elegida]
 word = random.choice(words)
 guessed = []
 attempts = 6
